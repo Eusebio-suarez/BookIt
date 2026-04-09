@@ -1,121 +1,78 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from 'react';
+import { AppointmentForm } from './components/appointments/AppointmentForm';
+import { AppointmentList } from './components/appointments/AppointmentList';
+import { Scissors, Sparkles } from 'lucide-react';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+  const handleAppointmentCreated = () => {
+    setRefreshTrigger((prev) => prev + 1);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <div className="min-h-screen bg-slate-50 relative overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-900">
+      {/* Dynamic Background Elements */}
+      <div className="fixed inset-0 z-0">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-200/20 blur-[120px] rounded-full animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-200/20 blur-[120px] rounded-full animate-pulse [animation-delay:2s]" />
+      </div>
+
+      <div className="relative z-10 max-w-[1600px] mx-auto min-h-screen flex flex-col p-4 sm:p-6 lg:p-10">
+
+        {/* Header */}
+        <header className="mb-12 flex flex-col items-center justify-center text-center space-y-4">
+          <div className="group relative">
+            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+            <div className="relative w-16 h-16 bg-white rounded-2xl shadow-xl flex items-center justify-center border border-slate-100">
+              <Scissors className="w-8 h-8 text-indigo-600" />
+            </div>
+            <div className="absolute -top-2 -right-2 bg-indigo-500 text-white p-1 rounded-lg shadow-lg">
+              <Sparkles className="w-3 h-3" />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <h1 className="text-5xl font-black tracking-tight text-slate-900 sm:text-6xl">
+              Book<span className="text-indigo-600">It</span>
+            </h1>
+            <p className="text-slate-500 font-semibold tracking-wide uppercase text-xs">
+              Elite Appointment Management System
+            </p>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 min-h-0">
+          {/* Left Column - Form Section */}
+          <div className="lg:col-span-5 xl:col-span-4 flex flex-col min-h-0">
+            <AppointmentForm onSuccess={handleAppointmentCreated} />
+
+            <div className="mt-8 p-6 bg-indigo-900 rounded-3xl text-white shadow-2xl relative overflow-hidden group">
+              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-125 transition-transform duration-700">
+                <Scissors className="w-24 h-24" />
+              </div>
+              <h4 className="text-lg font-bold mb-2 relative z-10">¿Necesitas ayuda?</h4>
+              <p className="text-indigo-100 text-sm font-medium relative z-10 leading-relaxed">
+                Nuestro sistema está optimizado para brindarte la mejor experiencia de usuario.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column - Agenda Section */}
+          <div className="lg:col-span-7 xl:col-span-8 flex flex-col min-h-0">
+            <AppointmentList refreshTrigger={refreshTrigger} />
+          </div>
+        </main>
+
+        <footer className="mt-12 text-center">
+          <p className="text-slate-400 text-sm font-bold tracking-widest uppercase">
+            &copy; 2026 BookIt Professional • All rights reserved
           </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        </footer>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;

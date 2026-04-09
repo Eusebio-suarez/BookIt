@@ -1,0 +1,74 @@
+services:
+
+  # ─── PostgreSQL ───────────────────────────────────────────────────────────────
+  db:
+    image: postgres:17-alpine
+    container_name: bookit-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bookit
+      POSTGRES_USER: bookit_user
+      POSTGRES_PASSWORD: bookit_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U bookit_user -d bookit" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - backend-net
+
+  # ─── Spring Boot Backend ──────────────────────────────────────────────────────
+  backend:
+    image: eusebio997/bookit-backend:latest
+    container_name: bookit-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bookit
+      SPRING_DATASOURCE_USERNAME: bookit_user
+      SPRING_DATASOURCE_PASSWORD: bookit_pass
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    networks:
+      - backend-net
+      - frontend-net
+
+  # ─── React Frontend (served by Nginx) ────────────────────────────────────────
+  frontend:
+    image: eusebio997/bookit-frontend:latest
+    container_name: bookit-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:80" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - frontend-net
+
+volumes:
+  postgres_data:
+
+
+networks:
+  backend-net:
+    driver: bridge
+  frontend-net:
+    driver: bridge
